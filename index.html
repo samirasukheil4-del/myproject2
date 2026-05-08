@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Culture Studies | Form Four - Complete Topic with Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f7f3e9 0%, #e8e0d5 100%);
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Roboto', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #2c2b28;
+        }
+
+        /* main container */
+        .culture-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 252, 245, 0.92);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 245, 215, 0.8);
+            overflow: hidden;
+            backdrop-filter: blur(1px);
+        }
+
+        /* header */
+        .hero {
+            background: #5e2e2e;
+            background-image: radial-gradient(circle at 10% 30%, rgba(220, 180, 120, 0.15) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            padding: 2rem 2rem 1.8rem;
+            color: #fff7e8;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.7rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .topic-badge {
+            display: inline-block;
+            background: #e6b17e;
+            color: #2d2b1f;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.7rem;
+        }
+
+        /* grid layout: left content + right sidebar (quiz) */
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        .lessons-area {
+            flex: 2;
+            min-width: 260px;
+        }
+
+        .quiz-area {
+            flex: 1.2;
+            min-width: 280px;
+            background: #fefaf2;
+            border-radius: 1.8rem;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.2);
+            border: 1px solid #f0e2ce;
+            padding: 1.5rem 1.3rem;
+            align-self: start;
+            position: sticky;
+            top: 1.5rem;
+        }
+
+        /* card style for each subtopic */
+        .topic-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.3rem 1.6rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+            border-left: 8px solid #b97846;
+        }
+
+        .topic-card h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #5e2e2e;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topic-card h2 i {
+            font-size: 1.8rem;
+        }
+
+        .divider {
+            height: 3px;
+            width: 60px;
+            background: #e6b17e;
+            margin: 0.5rem 0 1.2rem 0;
+            border-radius: 3px;
+        }
+
+        .definition-box {
+            background: #fef4e8;
+            padding: 1rem 1.2rem;
+            border-radius: 1rem;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            border: 1px solid #ffe1bc;
+        }
+
+        .elements-list, .characteristics-list, .negative-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .element-item, .char-item, .neg-item {
+            background: #fcf7f0;
+            padding: 0.6rem 1.1rem;
+            border-radius: 2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #f0dfcc;
+            transition: 0.1s;
+        }
+
+        .neg-item {
+            background: #fff1ec;
+            border-left: 3px solid #c95a3b;
+        }
+
+        .char-item {
+            background: #eef4fa;
+            border-left: 3px solid #497e9e;
+        }
+
+        /* quiz styling */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .quiz-header h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #5e2e2e;
+        }
+        .score-area {
+            background: #e6d9c8;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .question {
+            background: #ffffffdb;
+            padding: 1rem 1rem;
+            border-radius: 1.2rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid #eedbc8;
+        }
+        .question-text {
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+            font-size: 1rem;
+            color: #2d3e3f;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fefaf5;
+            padding: 0.5rem 0.8rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #ecdbba;
+        }
+        .option:hover {
+            background: #f8efdf;
+        }
+        input[type="radio"] {
+            accent-color: #b76e3e;
+            transform: scale(1.05);
+        }
+        .feedback {
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            padding-left: 1.4rem;
+            font-weight: 500;
+        }
+        .correct-feedback {
+            color: #2c7840;
+        }
+        .wrong-feedback {
+            color: #bc4a2c;
+        }
+        .quiz-btn {
+            background: #b37344;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0.7rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            transition: 0.2s;
+        }
+        .quiz-btn:hover {
+            background: #8f5836;
+            transform: scale(0.98);
+        }
+        .reset-btn {
+            background: #5c5b5b;
+            margin-top: 0.6rem;
+        }
+        .result-message {
+            text-align: center;
+            background: #e7dcc9;
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        /* footer */
+        .footer-note {
+            background: #f2e7da;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.8rem;
+            color: #5a4a38;
+            border-top: 1px solid #e2cfb5;
+        }
+
+        @media (max-width: 850px) {
+            body {
+                padding: 1rem;
+            }
+            .two-columns {
+                flex-direction: column;
+            }
+            .quiz-area {
+                position: static;
+                order: 2;
+            }
+            .lessons-area {
+                order: 1;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .highlight {
+            background: #e6d3be;
+            border-radius: 0.5rem;
+            padding: 0 0.2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="culture-container">
+    <div class="hero">
+        <h1>🏺 CULTURE | Form Four Sociology</h1>
+        <p>Definition, Elements, Characteristics & Negative Effects • Comprehensive Notes</p>
+        <div class="topic-badge">📚 CBC & 8-4-4 Aligned | Interactive Quiz</div>
+    </div>
+
+    <div class="two-columns">
+        <!-- LEFT CONTENT: full culture notes -->
+        <div class="lessons-area">
+            <!-- Definition Section -->
+            <div class="topic-card">
+                <h2>📖 1. Definition of Culture</h2>
+                <div class="divider"></div>
+                <div class="definition-box">
+                    <strong>Culture</strong> refers to the complex whole of knowledge, beliefs, arts, morals, laws, customs, and any other capabilities acquired by man as a member of society. 
+                    <br><br> 
+                    In simpler terms, <span class="highlight">"Culture is the way of life of a people"</span> — including their language, dress, food, music, religion, and social habits passed from generation to generation.
+                    <br><br>
+                    <em>— Edward B. Tylor (1871) foundational definition; widely accepted in sociology.</em>
+                </div>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">✅ <strong>Key insight:</strong> Culture shapes identity, behavior, and worldview. It is both material (tools, buildings) and non-material (values, norms).</p>
+            </div>
+
+            <!-- Elements of Culture -->
+            <div class="topic-card">
+                <h2>🧩 2. Elements of Culture</h2>
+                <div class="divider"></div>
+                <p>Culture is broken down into fundamental building blocks. These core elements are present in every society:</p>
+                <div class="elements-list">
+                    <span class="element-item">🗣️ <strong>Language</strong> – primary vehicle of communication & preservation</span>
+                    <span class="element-item">⚖️ <strong>Norms</strong> – rules & expectations (folkways, mores, laws)</span>
+                    <span class="element-item">💎 <strong>Values</strong> – shared standards of what is good/desirable</span>
+                    <span class="element-item">🔧 <strong>Material culture</strong> – physical objects (tools, art, architecture)</span>
+                    <span class="element-item">🎭 <strong>Symbols</strong> – gestures, signs, objects that carry meaning</span>
+                    <span class="element-item">📜 <strong>Beliefs & Ideologies</strong> – convictions about reality & existence</span>
+                    <span class="element-item">🎨 <strong>Customs & Traditions</strong> – rituals, ceremonies, festivals</span>
+                    <span class="element-item">🏛️ <strong>Institutions</strong> – family, education, religion, economy</span>
+                </div>
+                <p style="margin-top: 1rem; background:#faefe3; padding:0.5rem; border-radius:0.8rem; font-size:0.85rem;">💡 <strong>Example:</strong> In many African communities, <em>“ubuntu”</em> (humanity towards others) is a core value, while rites of passage represent symbolic customs.</p>
+            </div>
+
+            <!-- Characteristics of Culture -->
+            <div class="topic-card">
+                <h2>🔍 3. Characteristics of Culture</h2>
+                <div class="divider"></div>
+                <p>Sociologists identify several major features that culture universally exhibits:</p>
+                <div class="characteristics-list">
+                    <span class="char-item">🌍 <strong>Learned</strong> – not biological; acquired through socialization.</span>
+                    <span class="char-item">🔄 <strong>Shared</strong> – collective understanding by group members.</span>
+                    <span class="char-item">📖 <strong>Transmitted</strong> – passed across generations (enculturation).</span>
+                    <span class="char-item">⚡ <strong>Dynamic & adaptive</strong> – changes over time and adapts to environment.</span>
+                    <span class="char-item">📏 <strong>Symbolic</strong> – relies on symbols & meanings.</span>
+                    <span class="char-item">🧩 <strong>Integrated</strong> – all elements are interconnected.</span>
+                    <span class="char-item">🌿 <strong>Gratifying</strong> – satisfies human needs (basic & psychological).</span>
+                </div>
+                <p style="margin-top: 0.8rem;"><small>📌 Note: Culture is not static; it evolves through innovation, diffusion, and acculturation.</small></p>
+            </div>
+
+            <!-- Negative Effects of Culture (dysfunctions) -->
+            <div class="topic-card">
+                <h2>⚠️ 4. Negative Effects / Dysfunctions of Culture</h2>
+                <div class="divider"></div>
+                <p>While culture provides order, certain cultural practices and norms can harm individuals or society:</p>
+                <div class="negative-list">
+                    <span class="neg-item">🚫 <strong>Ethnocentrism</strong> – belief that one's culture is superior, leading to prejudice & discrimination.</span>
+                    <span class="neg-item">🧕 <strong>Harmful traditional practices</strong> – FGM, child marriage, witch-hunting, etc.</span>
+                    <span class="neg-item">📉 <strong>Resistance to change</strong> – cultural rigidity blocks progress (e.g., rejecting modern medicine).</span>
+                    <span class="neg-item">🔒 <strong>Social inequality</strong> – rigid caste/class systems justified by culture.</span>
+                    <span class="neg-item">🧠 <strong>Mental & emotional repression</strong> – negative taboos cause guilt/shame / stigma.</span>
+                    <span class="neg-item">💥 <strong>Intergroup conflict</strong> – cultural differences can fuel tribalism, racism, religious wars.</span>
+                    <span class="neg-item">📉 <strong>Gender discrimination</strong> – patriarchal norms limit opportunities for women & girls.</span>
+                </div>
+                <p style="margin-top: 0.9rem; border-top: 1px dashed #e2c6ac; padding-top:0.6rem;">⚠️ <strong>Critical thinking:</strong> Progressive societies evaluate traditions to eliminate harmful aspects while preserving positive values.</p>
+            </div>
+            <div style="margin: 0.5rem 0 0.8rem 0; font-size: 0.75rem; text-align: right; opacity:0.7;">📚 Form Four Syllabus — Complete Culture Topic</div>
+        </div>
+
+        <!-- RIGHT SIDEBAR: QUIZ SECTION (10 questions) -->
+        <div class="quiz-area">
+            <div class="quiz-header">
+                <h3>📝 Culture Quiz</h3>
+                <div class="score-area" id="scoreDisplay">Score: 0/10</div>
+            </div>
+            <p style="font-size:0.85rem; margin-bottom: 1rem;">Test your understanding: Definition, elements, characteristics & negative effects. 10 questions.</p>
+            <div id="quizQuestionsContainer"></div>
+            <button class="quiz-btn" id="submitQuiz">✔️ Submit Answers</button>
+            <button class="quiz-btn reset-btn" id="resetQuiz">⟳ Reset Quiz</button>
+            <div id="quizResultMsg" class="result-message"></div>
+            <div style="margin-top: 1rem; font-size:0.7rem; text-align:center;">✅ Based on Form Four Culture notes</div>
+        </div>
+    </div>
+    <div class="footer-note">
+        🌍 Culture is the fabric of society — understand, respect, but critically evaluate for positive transformation.
+    </div>
+</div>
+
+<script>
+    // 10 quiz questions: definition, elements, characteristics, negative effects
+    const questions = [
+        { q: "Which of the following is the BEST definition of culture?",
+          options: ["Biological traits inherited from parents", "The total way of life of a group of people, including beliefs, customs, and arts", "Only traditional ceremonies and festivals", "Written laws and government policies"],
+          correct: 1 },
+        { q: "All of these are ELEMENTS of culture EXCEPT:",
+          options: ["Language", "Norms and values", "Genetic DNA code", "Symbols and material objects"],
+          correct: 2 },
+        { q: "Which characteristic of culture means that culture is acquired through growing up in a society, not instinct?",
+          options: ["Shared", "Learned", "Dynamic", "Symbolic"],
+          correct: 1 },
+        { q: "Believing that your own ethnic group's culture is superior and judging others negatively is known as:",
+          options: ["Cultural relativism", "Ethnocentrism", "Cultural integration", "Acculturation"],
+          correct: 1 },
+        { q: "Which of the following is considered a NEGATIVE effect of some cultural traditions?",
+          options: ["Preservation of language", "Child marriage and FGM", "Rites of passage that promote adulthood", "Celebration of harvest festivals"],
+          correct: 1 },
+        { q: "Values, norms, and beliefs are part of which category of culture?",
+          options: ["Material culture", "Non-material culture", "Economic structures", "Archaeological remains"],
+          correct: 1 },
+        { q: "Which characteristic of culture describes the fact that elements like family, religion, and economy are all connected?",
+          options: ["Dynamic", "Integrated", "Gratifying", "Transmitted"],
+          correct: 1 },
+        { q: "Refusing to adopt life-saving medical treatment because it contradicts traditional cultural beliefs is an example of:",
+          options: ["Positive cultural adaptation", "Resistance to change (negative effect)", "Cultural symbolism", "Material innovation"],
+          correct: 1 },
+        { q: "Which element of culture includes rituals like weddings, funerals, and initiation ceremonies?",
+          options: ["Customs & traditions", "Technology", "Laws", "Folk architecture"],
+          correct: 0 },
+        { q: "What is the term for passing cultural knowledge from one generation to the next?",
+          options: ["Transmission / enculturation", "Ethnocentrism", "Cultural lag", "Diffusion"],
+          correct: 0 }
+    ];
+
+    let userSelections = new Array(questions.length).fill(null);
+    let quizSubmitted = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('quizQuestionsContainer');
+        if (!container) return;
+        let html = '';
+        questions.forEach((question, idx) => {
+            const selectedVal = userSelections[idx] !== null ? userSelections[idx] : '';
+            html += `
+                <div class="question" data-qidx="${idx}">
+                    <div class="question-text">${idx+1}. ${question.q}</div>
+                    <div class="options">
+                        ${question.options.map((opt, optIdx) => {
+                            const isChecked = (selectedVal === optIdx);
+                            return `
+                                <label class="option">
+                                    <input type="radio" name="q${idx}" value="${optIdx}" ${isChecked ? 'checked' : ''} data-qidx="${idx}" data-optidx="${optIdx}">
+                                    <span>${String.fromCharCode(65+optIdx)}. ${opt}</span>
+                                </label>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div class="feedback" id="fb-${idx}"></div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+
+        // attach event listeners to radio buttons to store selections
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const qIdx = parseInt(e.target.getAttribute('data-qidx'));
+                const optIdx = parseInt(e.target.getAttribute('data-optidx'));
+                if (!isNaN(qIdx)) {
+                    userSelections[qIdx] = optIdx;
+                    // if quiz submitted already and user changes answer, we may reset submitted flag or clear result but we keep dynamic
+                    if (quizSubmitted) {
+                        document.getElementById('quizResultMsg').innerHTML = '';
+                        quizSubmitted = false;
+                        document.getElementById('submitQuiz').innerText = '✔️ Submit Answers';
+                        // also clear all feedbacks
+                        for(let i=0; i<questions.length; i++) {
+                            const fbDiv = document.getElementById(`fb-${i}`);
+                            if(fbDiv) fbDiv.innerHTML = '';
+                        }
+                    }
+                    updateScoreDisplayOnTop();
+                }
+            });
+        });
+        // if any previously submitted state? after reset need clean
+    }
+
+    function updateScoreDisplayOnTop() {
+        // just show current attempted count? But we don't compute until submit, we show real score only after sub.
+        if(quizSubmitted) {
+            const score = computeScore();
+            document.getElementById('scoreDisplay').innerText = `Score: ${score}/10`;
+        } else {
+            const answeredCount = userSelections.filter(v => v !== null).length;
+            document.getElementById('scoreDisplay').innerHTML = `📝 Answered: ${answeredCount}/10`;
+        }
+    }
+
+    function computeScore() {
+        let correctCount = 0;
+        for(let i=0; i<questions.length; i++) {
+            if(userSelections[i] !== null && userSelections[i] === questions[i].correct) {
+                correctCount++;
+            }
+        }
+        return correctCount;
+    }
+
+    function showResults() {
+        let score = 0;
+        // Iterate & show feedback
+        for(let i=0; i<questions.length; i++) {
+            const selected = userSelections[i];
+            const isCorrect = (selected !== null && selected === questions[i].correct);
+            if(isCorrect) score++;
+            const fbDiv = document.getElementById(`fb-${i}`);
+            if(fbDiv) {
+                if(selected === null) {
+                    fbDiv.innerHTML = '❌ Not answered.';
+                    fbDiv.className = 'feedback wrong-feedback';
+                } else if(isCorrect) {
+                    fbDiv.innerHTML = '✅ Correct! Well done.';
+                    fbDiv.className = 'feedback correct-feedback';
+                } else {
+                    const correctIndex = questions[i].correct;
+                    const correctAnswerText = questions[i].options[correctIndex];
+                    fbDiv.innerHTML = `❌ Wrong. Correct answer: ${String.fromCharCode(65+correctIndex)}. ${correctAnswerText}`;
+                    fbDiv.className = 'feedback wrong-feedback';
+                }
+            }
+        }
+        const totalScore = score;
+        const resultDiv = document.getElementById('quizResultMsg');
+        if(totalScore === 10) {
+            resultDiv.innerHTML = `🎉 PERFECT! ${totalScore}/10 — Excellent understanding of culture! 🌟`;
+            resultDiv.style.background = "#c9e3c5";
+        } else if(totalScore >= 7) {
+            resultDiv.innerHTML = `👍 Good job! Score: ${totalScore}/10. Revise negative effects & characteristics for mastery.`;
+            resultDiv.style.background = "#e6e0b9";
+        } else {
+            resultDiv.innerHTML = `📘 Score: ${totalScore}/10. Review the definitions, elements, and negative effects above. Keep learning!`;
+            resultDiv.style.background = "#f3dbc8";
+        }
+        document.getElementById('scoreDisplay').innerText = `Score: ${totalScore}/10`;
+        quizSubmitted = true;
+        document.getElementById('submitQuiz').innerText = '✔️ Resubmit (update answers)';
+    }
+
+    function resetQuizComplete() {
+        userSelections = new Array(questions.length).fill(null);
+        quizSubmitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerHTML = `Score: 0/10`;
+        document.getElementById('quizResultMsg').innerHTML = '';
+        document.getElementById('submitQuiz').innerText = '✔️ Submit Answers';
+        // extra: clear any global saved feedback would be removed by re-render
+        const anyFb = document.querySelectorAll('.feedback');
+        if(anyFb.length === 0 && !document.getElementById('quizQuestionsContainer')?.innerHTML) {} else {
+            // Already re-rendered so clean
+        }
+    }
+
+    // Submit handler
+    function onSubmit() {
+        // Check if any unanswered, but we can still submit
+        let allAnswered = userSelections.every(idx => idx !== null);
+        if(!allAnswered && !quizSubmitted) {
+            if(!confirm("You have not answered all questions. Submit anyway?")) {
+                return;
+            }
+        }
+        showResults();
+    }
+
+    // event binding after render and initial load
+    function bindButtons() {
+        const submitBtn = document.getElementById('submitQuiz');
+        const resetBtn = document.getElementById('resetQuiz');
+        if(submitBtn) submitBtn.onclick = onSubmit;
+        if(resetBtn) resetBtn.onclick = () => resetQuizComplete();
+    }
+
+    // initial render
+    renderQuiz();
+    bindButtons();
+    // extra dynamic to keep score display answered count as radio changes
+    function attachGlobalRadioHandler() {
+        // already inside renderQuiz we attach per radio, but additional listener for top score update when radio changes inside container
+        document.addEventListener('change', (e) => {
+            if(e.target && e.target.type === 'radio' && e.target.closest('#quizQuestionsContainer')) {
+                if(quizSubmitted) {
+                    // If user changes after submitted, we need to reset submitted state, and clear result message
+                    quizSubmitted = false;
+                    document.getElementById('quizResultMsg').innerHTML = '';
+                    document.getElementById('submitQuiz').innerText = '✔️ Submit Answers';
+                    for(let i=0; i<questions.length; i++) {
+                        const fbDiv = document.getElementById(`fb-${i}`);
+                        if(fbDiv) fbDiv.innerHTML = '';
+                    }
+                    updateScoreDisplayOnTop();
+                } else {
+                    updateScoreDisplayOnTop();
+                }
+            }
+        });
+    }
+    attachGlobalRadioHandler();
+    // initial display
+    updateScoreDisplayOnTop();
+
+    // bonus: if all answered, show note but not forced.
+</script>
+</body>
+</html>
